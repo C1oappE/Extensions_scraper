@@ -117,79 +117,7 @@ unified_scraper/
    - 使用统一的数据格式
    - 支持跨域请求
 
-## 🌐 API接口
 
-### 服务器地址
-```
-https://data.softwared.top
-```
-
-### 主要端点
-
-- **保存商品数据**
-  ```
-  POST /prod/api/v1/browser-plugins
-  ```
-
-- **获取平台列表**
-  ```
-  GET /prod/api/v1/platform
-  ```
-
-- **获取分类列表**
-  ```
-  GET /prod/api/v1/category
-  ```
-
-- **查询用户信息**
-  ```
-  GET /prod/api/v1/user?username={username}
-  ```
-
-## 📊 数据格式
-
-提取的商品数据使用以下格式：
-
-```json
-{
-  "title": "商品标题",
-  "handle": "商品slug",
-  "body_html": "商品描述HTML",
-  "vendor": "供应商",
-  "domain": "平台域名",
-  "platform": 1,
-  "cid": 1,
-  "price": 99.99,
-  "user_id": 1,
-  "task_id": 0,
-  "type": 4,
-  "images": [
-    {
-      "id": 123456789,
-      "position": 1,
-      "src": "https://..."
-    }
-  ],
-  "options": [
-    {
-      "name": "COLOR",
-      "position": 1,
-      "values": ["Red", "Blue"]
-    }
-  ],
-  "variants": [
-    {
-      "title": "Red / Small",
-      "option1": "Red",
-      "option2": "Small",
-      "price": "99.99",
-      "position": 1
-    }
-  ],
-  "tags": ["tag1", "tag2"],
-  "category": ["category1"]
-}
-```
 
 ## 🛠️ 开发指南
 
@@ -207,14 +135,6 @@ https://data.softwared.top
 - 检查background script的service worker日志
 - 使用"查看JSON数据"功能验证提取的数据
 
-## 📝 版本历史
-
-### v1.0.0 (2025-10-17)
-- ✨ 首次发布
-- 支持5大电商平台
-- 统一的操作界面
-- 自动平台识别
-- 完整的商品信息提取
 
 ## 🤝 贡献指南
 
@@ -236,7 +156,8 @@ https://data.softwared.top
 如有问题或建议，请通过以下方式联系：
 
 - 提交GitHub Issue
-- 发送邮件至项目维护者
+- 📮 wyc1816@gmail.com
+- ☎️ +86 17747009257 (微信同号)
 
 ---
 
