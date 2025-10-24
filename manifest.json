@@ -1,0 +1,98 @@
+{
+  "manifest_version": 3,
+  "name": "电商商品采集器",
+  "version": "1.1.0",
+  "description": "支持AliExpress、Amazon、Temu、TikTok Shop、Walmart、Shopify等多平台的商品信息采集工具",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "notifications",
+    "scripting",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://www.aliexpress.com/*",
+    "https://www.aliexpress.us/*",
+    "https://aliexpress.com/*",
+    "https://*.aliexpress.com/*",
+    "https://www.amazon.com/*",
+    "https://amazon.com/*",
+    "https://www.temu.com/*",
+    "https://temu.com/*",
+    "https://www.tiktok.com/*",
+    "https://tiktok.com/*",
+    "https://www.walmart.com/*",
+    "https://walmart.com/*",
+    "http://107.150.40.2:3000/*",
+    "https://107.150.40.2:3000/*",
+    "https://data.softwared.top/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.aliexpress.com/*",
+        "https://www.aliexpress.us/*",
+        "https://aliexpress.com/*",
+        "https://*.aliexpress.com/*"
+      ],
+      "js": ["platforms/aliexpress.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.amazon.com/*/dp/*",
+        "https://amazon.com/*/dp/*"
+      ],
+      "js": ["platforms/amazon.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://www.temu.com/*",
+        "https://temu.com/*"
+      ],
+      "js": ["platforms/temu.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://www.tiktok.com/shop/*",
+        "https://tiktok.com/shop/*"
+      ],
+      "js": ["platforms/tiktok.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://www.walmart.com/ip/*",
+        "https://walmart.com/ip/*"
+      ],
+      "js": ["platforms/walmart.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://*/products/*",
+        "http://*/products/*"
+      ],
+      "js": ["platforms/shopify.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "电商商品采集器"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
+

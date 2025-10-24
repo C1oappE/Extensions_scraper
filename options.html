@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商商品采集器 - 设置</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section h2 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group .hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+        }
+        
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        
+        .platform-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .platform-card:hover {
+            border-color: #667eea;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.2);
+        }
+        
+        .platform-card .icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+        
+        .platform-card .name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .platform-card .status {
+            font-size: 11px;
+            color: #28a745;
+            margin-top: 4px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #f8f9ff;
+        }
+        
+        .status-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 16px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .status-message.success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+        
+        .status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        
+        .info-box h4 {
+            font-size: 14px;
+            color: #0066cc;
+            margin-bottom: 8px;
+        }
+        
+        .info-box p {
+            font-size: 13px;
+            color: #004085;
+            line-height: 1.6;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛒 电商商品采集器</h1>
+            <p>多平台统一商品信息采集工具</p>
+        </div>
+        
+        <div class="content">
+            <!-- 基本设置 -->
+            <div class="section">
+                <h2>⚙️ 基本设置</h2>
+                
+                <div class="form-group">
+                    <label for="userToken">用户Token</label>
+                    <input type="text" id="userToken" placeholder="请输入您的用户Token">
+                    <div class="hint">用于验证用户身份并获取用户ID</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="defaultCategory">默认商品类型</label>
+                    <select id="defaultCategory">
+                        <option value="">请选择默认商品类型</option>
+                        <option value="1">女装</option>
+                        <option value="2">男装</option>
+                        <option value="3">童装</option>
+                        <option value="4">鞋类</option>
+                        <option value="5">箱包</option>
+                        <option value="6">配饰</option>
+                        <option value="7">美妆个护</option>
+                        <option value="8">家居用品</option>
+                        <option value="9">运动户外</option>
+                        <option value="10">节日装饰</option>
+                        <option value="11">宠物用品</option>
+                        <option value="12">办公文具</option>
+                        <option value="13">玩具</option>
+                        <option value="14">内衣睡衣</option>
+                        <option value="15">照明灯饰</option>
+                        <option value="16">其他</option>
+                    </select>
+                    <div class="hint">在popup中可以临时修改</div>
+                </div>
+            </div>
+            
+            <!-- 支持的平台 -->
+            <div class="section">
+                <h2>🌐 支持的平台</h2>
+                <div class="platform-grid">
+                    <div class="platform-card">
+                        <div class="icon">🛍️</div>
+                        <div class="name">AliExpress</div>
+                        <div class="status">✓ 已启用</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="icon">📦</div>
+                        <div class="name">Amazon</div>
+                        <div class="status">✓ 已启用</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="icon">🎯</div>
+                        <div class="name">Temu</div>
+                        <div class="status">✓ 已启用</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="icon">🎵</div>
+                        <div class="name">TikTok Shop</div>
+                        <div class="status">✓ 已启用</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="icon">🏪</div>
+                        <div class="name">Walmart</div>
+                        <div class="status">✓ 已启用</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 数据库设置 -->
+            <div class="section">
+                <h2>🗄️ 数据库设置</h2>
+                
+                <div class="info-box">
+                    <h4>📡 API服务器信息</h4>
+                    <p>
+                        <strong>服务器地址：</strong> https://data.softwared.top<br>
+                        <strong>API端点：</strong> /prod/api/v1/browser-plugins<br>
+                        <strong>连接状态：</strong> <span id="connectionStatus">检查中...</span>
+                    </p>
+                </div>
+                
+                <div class="button-group">
+                    <button id="testConnectionBtn" class="btn btn-secondary">
+                        🔗 测试连接
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 使用说明 -->
+            <div class="section">
+                <h2>📖 使用说明</h2>
+                
+                <div class="info-box">
+                    <h4>如何使用本插件</h4>
+                    <p>
+                        1. 访问支持的电商平台的商品详情页<br>
+                        2. 点击浏览器工具栏中的插件图标<br>
+                        3. 插件会自动识别平台并显示对应界面<br>
+                        4. 输入用户Token并选择商品类型<br>
+                        5. 点击"提取并保存商品信息"按钮<br>
+                        6. 数据将自动保存到数据库
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 保存按钮 -->
+            <div class="button-group">
+                <button id="saveBtn" class="btn btn-primary">
+                    💾 保存设置
+                </button>
+                <button id="resetBtn" class="btn btn-secondary">
+                    🔄 重置设置
+                </button>
+            </div>
+            
+            <!-- 状态消息 -->
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+        
+        <div class="footer">
+            <p>电商商品采集器 v1.0.0 | 支持5大主流电商平台</p>
+        </div>
+    </div>
+    
+    <script src="options.js"></script>
+</body>
+</html>
+
+
+

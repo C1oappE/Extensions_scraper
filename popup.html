@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商商品采集器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 380px;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 0;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 12px 16px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 14px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        
+        .platform-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .server-status-inline {
+            display: inline-block;
+            margin-left: 12px;
+            font-size: 11px;
+            opacity: 0.9;
+        }
+        
+        .platform-icon {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+        
+        .content {
+            padding: 14px 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 10px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 4px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .status {
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin: 8px 0;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-secondary:hover:not(:disabled) {
+            background: #f8f9ff;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover:not(:disabled) {
+            background: #218838;
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+        
+        .info-card {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .info-card .label {
+            font-size: 11px;
+            color: #6c757d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .info-card .value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        /* 紧凑型商品信息 */
+        .product-info-compact {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin: 8px 0;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #666;
+            min-width: 45px;
+        }
+        
+        .info-value {
+            font-size: 11px;
+            color: #333;
+            font-weight: 500;
+            text-align: right;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            padding-left: 6px;
+        }
+        
+        .server-info {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-size: 12px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .server-info div {
+            margin: 4px 0;
+        }
+        
+        .json-display {
+            margin-top: 16px;
+            display: none;
+        }
+        
+        .json-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .json-header h3 {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .btn-copy {
+            padding: 6px 12px;
+            font-size: 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-copy:hover {
+            background: #218838;
+        }
+        
+        pre {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 11px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .unsupported {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .unsupported-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .unsupported h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        
+        .unsupported p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .supported-platforms {
+            margin-top: 16px;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        
+        .supported-platforms h4 {
+            font-size: 12px;
+            color: #667eea;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .supported-platforms ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .supported-platforms li {
+            padding: 4px 0;
+            font-size: 12px;
+            color: #555;
+        }
+        
+        .supported-platforms li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="platform-icon">🛒</span>电商商品采集器<span class="server-status-inline" id="serverStatusInline">📡 检查中...</span></h1>
+            <div class="platform-badge" id="platformBadge">正在识别平台...</div>
+        </div>
+        
+        <div class="content" id="mainContent">
+            <!-- 支持的平台界面 -->
+            <div id="supportedPlatform" style="display: none;">
+                <!-- 用户Token输入 -->
+                <div class="form-group">
+                    <label for="userTokenInput">🔑 用户Token</label>
+                    <input type="text" id="userTokenInput" placeholder="请输入用户Token">
+                </div>
+                
+                <!-- 商品类型选择 -->
+                <div class="form-group">
+                    <label for="categorySelect">📁 商品类型</label>
+                    <select id="categorySelect">
+                        <option value="">请选择商品类型</option>
+                        <option value="1">女装</option>
+                        <option value="2">男装</option>
+                        <option value="3">童装</option>
+                        <option value="4">鞋类</option>
+                        <option value="5">箱包</option>
+                        <option value="6">配饰</option>
+                        <option value="7">美妆个护</option>
+                        <option value="8">家居用品</option>
+                        <option value="9">运动户外</option>
+                        <option value="10">节日装饰</option>
+                        <option value="11">宠物用品</option>
+                        <option value="12">办公文具</option>
+                        <option value="13">玩具</option>
+                        <option value="14">内衣睡衣</option>
+                        <option value="15">照明灯饰</option>
+                        <option value="16">其他</option>
+                    </select>
+                </div>
+                
+                <!-- 商品信息展示（紧凑型） -->
+                <div class="product-info-compact">
+                    <div class="info-row">
+                        <span class="info-label">品名:</span>
+                        <span class="info-value" id="productTitle">未检测到</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">价格:</span>
+                        <span class="info-value" id="productPrice">未检测到</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">平台:</span>
+                        <span class="info-value" id="platformName">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">类型:</span>
+                        <span class="info-value" id="categoryName">未选择</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Token:</span>
+                        <span class="info-value" id="userToken">未输入</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">图片:</span>
+                        <span class="info-value" id="imageCount">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">颜色:</span>
+                        <span class="info-value" id="colorCount">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">尺寸:</span>
+                        <span class="info-value" id="sizeCount">0</span>
+                    </div>
+                </div>
+                
+                <!-- 状态显示 -->
+                <div id="status" class="status info">
+                    正在检查页面状态...
+                </div>
+                
+                <!-- 操作按钮 -->
+                <button id="viewJsonBtn" class="btn-secondary" disabled>
+                    📄 查看商品信息
+                </button>
+                
+                <button id="extractBtn" class="btn-primary" disabled>
+                    <span class="loading" id="extractLoading" style="display: none;"></span>
+                    <span id="extractBtnText">📦 提取并保存商品信息</span>
+                </button>
+                
+                <!-- JSON数据显示区域 -->
+                <div id="jsonDisplayArea" class="json-display">
+                    <div class="json-header">
+                        <h3>API接口JSON数据</h3>
+                        <button id="copyJsonBtn" class="btn-copy">📋 复制</button>
+                    </div>
+                    <pre id="jsonContent"></pre>
+                </div>
+            </div>
+            
+            <!-- 不支持的平台界面 -->
+            <div id="unsupportedPlatform" class="unsupported" style="display: none;">
+                <div class="unsupported-icon">⚠️</div>
+                <h2>暂不支持当前页面</h2>
+                <p>请在以下电商平台的商品详情页使用本插件</p>
+                
+                <div class="supported-platforms">
+                    <h4>支持的平台</h4>
+                    <ul>
+                        <li>AliExpress (速卖通)</li>
+                        <li>Amazon (亚马逊)</li>
+                        <li>Temu</li>
+                        <li>TikTok Shop</li>
+                        <li>Walmart (沃尔玛)</li>
+                        <li>Shopify (独立站)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
+
